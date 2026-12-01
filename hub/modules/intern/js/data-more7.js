@@ -3,7 +3,7 @@
  * 官方招聘入口已逐条核验可访问（HTTP 200）；批次时间按行业往年规律估算并标注，以官网当期公告为准。 */
 (function () {
   var more = {
-    updatedAt: "2026-11-27",
+    updatedAt: "2026-12-01",
     companies: [
       {
         id: "m7-0",
