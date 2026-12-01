@@ -1,10 +1,12 @@
 name: 实习官网链接巡检
 
-# 静态站没有服务端，巡检由 GitHub Actions 每天跑一次：
-# 生成 hub/modules/intern/js/link-status.json 并直接提交，Pages/Sites 重新部署后前台即生效。
+# 静态站没有服务端，巡检由 GitHub Actions 跑：
+# 每 6 小时检查一次调度机会，但距上次成功巡检不足 20 小时就跳过——
+# 用来抵消 GitHub 定时任务常见的数小时延迟（本仓库实测晚 5~6 小时）。
+# 生成 hub/modules/intern/js/link-status.json 并提交；前台直读 GitHub，无需重发布。
 on:
   schedule:
-    - cron: "20 20 * * *"   # UTC 20:20 = 北京时间 04:20
+    - cron: "20 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,9 +25,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: 巡检 687 条官网链接
+      - name: 距离上次巡检是否足够久
+        id: age
+        run: |
+          node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('hub/modules/intern/js/link-status.json','utf8'));const h=(Date.now()-Date.parse(j.checkedAt))/3.6e6;const skip=h<20?'true':'false';console.log('距上次巡检 '+h.toFixed(1)+' 小时，跳过='+skip);fs.appendFileSync(process.env.GITHUB_OUTPUT,'skip='+skip+'\n');"
+      - name: 巡检官网链接（当前 833 条）
+        if: steps.age.outputs.skip != 'true' || github.event_name == 'workflow_dispatch'
         run: node tools/ci-check-links.js
       - name: 有变化才提交
+        if: steps.age.outputs.skip != 'true' || github.event_name == 'workflow_dispatch'
         run: |
           if git diff --quiet -- hub/modules/intern/js/link-status.json; then
             echo "巡检结果无变化"

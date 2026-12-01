@@ -54,14 +54,17 @@ async function probe(url) {
   try {
     const r = await fetch(url, { signal: c.signal, redirect: 'follow', headers: { 'User-Agent': UA, 'Accept-Language': 'zh-CN,zh;q=0.9' } });
     // 只读头部即可判活，避免把整站 HTML 拉下来
-    try { await r.arrayBuffer(); } catch {}
-    if (r.status >= 200 && r.status < 400) return { s: 'ok', why: '' };
-    if (r.status === 404 || r.status === 410) return { s: 'bad', why: 'HTTP ' + r.status };
-    return { s: 'warn', why: 'HTTP ' + r.status };
+    try { if (r.body) await r.body.cancel(); } catch {}
+    if (r.status >= 200 && r.status < 400) return { s: 'ok', why: '', hard: false };
+    /* 只有 404/410 视为“确实不存在”；403/412/429/5xx 多半是反爬、限流或临时故障，
+       记为 warn，连续多天也不升级成“链接可能失效”，避免误导用户。 */
+    if (r.status === 404 || r.status === 410) return { s: 'bad', why: 'HTTP ' + r.status, hard: true };
+    return { s: 'warn', why: 'HTTP ' + r.status, hard: false };
   } catch (e) {
     const code = (e.cause && e.cause.code) || e.name || 'ERR';
-    const hard = /ENOTFOUND|EAI_AGAIN|ERR_TLS_CERT_ALTNAME_INVALID|CERT_HAS_EXPIRED/.test(code);
-    return { s: hard ? 'bad' : 'warn', why: code };
+    // 域名解析不到才算硬失效；TLS/超时/连接被拒一律按软失败处理
+    const hard = /ENOTFOUND|EAI_AGAIN/.test(code);
+    return { s: hard ? 'bad' : 'warn', why: code, hard };
   } finally { clearTimeout(to); }
 }
 
@@ -82,7 +85,7 @@ await Promise.all(Array.from({ length: CONC }, async () => {
       delete entries[c.id];                       // 成功即清除历史失败记录
     } else {
       const f = (old?.f || 0) + 1;
-      const s = (r.s === 'bad' || f >= 3) ? 'bad' : 'warn';
+      const s = r.hard ? 'bad' : 'warn';          // 只有硬失效（404/410/DNS）才标红
       entries[c.id] = { s, f, first: old?.first || today, why: r.why };
       r.s = s;
     }
