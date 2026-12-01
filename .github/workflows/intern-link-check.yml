@@ -43,4 +43,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add hub/modules/intern/js/link-status.json
           git commit -m "chore: 实习官网链接巡检 $(date -u +%F)"
+          git pull --rebase origin main
           git push
