@@ -1,941 +1,1067 @@
 {
- "checkedAt": "2026-12-08T02:16:07.168Z",
+ "checkedAt": "2026-12-08T18:37:52.584Z",
  "summary": {
   "total": 837,
-  "ok": 682,
-  "warn": 155,
+  "ok": 661,
+  "warn": 176,
   "bad": 0
  },
  "entries": {
   "soe-1": {
    "s": "warn",
-   "f": 17,
+   "f": 18,
    "first": "2026-10-26",
    "why": "HTTP 412"
   },
   "smallbeauty-192": {
    "s": "warn",
-   "f": 16,
+   "f": 17,
    "first": "2026-10-27",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+   "why": "ETIMEDOUT"
   },
   "smallbeauty-464": {
    "s": "warn",
-   "f": 16,
+   "f": 17,
    "first": "2026-10-27",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "smallbeauty-509": {
    "s": "warn",
-   "f": 16,
+   "f": 17,
    "first": "2026-10-27",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+   "why": "ETIMEDOUT"
   },
   "smallbeauty-510": {
    "s": "warn",
-   "f": 17,
+   "f": 18,
    "first": "2026-10-26",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "more-16": {
    "s": "warn",
-   "f": 19,
+   "f": 20,
    "first": "2026-10-24",
    "why": "ECONNREFUSED"
   },
   "more-131": {
    "s": "warn",
-   "f": 16,
+   "f": 17,
    "first": "2026-10-27",
    "why": "HTTP 403"
   },
   "more-277": {
    "s": "warn",
-   "f": 19,
+   "f": 20,
    "first": "2026-10-24",
    "why": "ETIMEDOUT"
   },
   "brokers-4": {
    "s": "warn",
-   "f": 16,
-   "first": "2026-11-11",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
-  },
-  "brokers-11": {
-   "s": "warn",
-   "f": 16,
-   "first": "2026-11-11",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
-  },
-  "brokers-15": {
-   "s": "warn",
-   "f": 16,
+   "f": 17,
    "first": "2026-11-11",
    "why": "ETIMEDOUT"
   },
+  "brokers-11": {
+   "s": "warn",
+   "f": 17,
+   "first": "2026-11-11",
+   "why": "ETIMEDOUT"
+  },
+  "brokers-15": {
+   "s": "warn",
+   "f": 17,
+   "first": "2026-11-11",
+   "why": "HTTP 412"
+  },
   "funds-11": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "banks-0": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "banks-1": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "banks-4": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "banks-9": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "banks-11": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "banks-15": {
    "s": "warn",
-   "f": 15,
-   "first": "2026-11-11",
-   "why": "ETIMEDOUT"
-  },
-  "banks-25": {
-   "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
+  "banks-25": {
+   "s": "warn",
+   "f": 16,
+   "first": "2026-11-11",
+   "why": "ETIMEDOUT"
+  },
   "region-6": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 412"
   },
   "region-4": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ETIMEDOUT"
   },
   "region-11": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 403"
   },
   "region-13": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "TypeError"
   },
   "dachang-6": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "TypeError"
   },
   "smallbeauty-193": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "smallbeauty-199": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "smallbeauty-210": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "smallbeauty-244": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "smallbeauty-458": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 412"
   },
   "smallbeauty-463": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "smallbeauty-468": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
-   "why": "ETIMEDOUT"
+   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "smallbeauty-471": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+   "why": "ETIMEDOUT"
   },
   "smallbeauty-479": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+   "why": "ETIMEDOUT"
   },
   "smallbeauty-499": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+   "why": "ETIMEDOUT"
   },
   "more-13": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "more-15": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 412"
   },
   "more-14": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 412"
   },
   "more-44": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "more-58": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "more-90": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "more-91": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+   "why": "ETIMEDOUT"
   },
   "more-101": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
+   "why": "ETIMEDOUT"
   },
   "more-69": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 403"
   },
   "more-50": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 429"
   },
   "more-128": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 403"
   },
   "more-210": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "TypeError"
   },
   "more-295": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 521"
   },
   "more-285": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 412"
   },
   "more-301": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 412"
   },
   "more-319": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "HTTP 521"
   },
   "mfg-5": {
    "s": "warn",
-   "f": 15,
+   "f": 16,
    "first": "2026-11-11",
    "why": "TypeError"
   },
   "dachang-15": {
    "s": "warn",
-   "f": 13,
+   "f": 14,
    "first": "2026-11-12",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "region-3": {
    "s": "warn",
-   "f": 13,
+   "f": 14,
    "first": "2026-11-12",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "brokers2-10": {
    "s": "warn",
-   "f": 13,
+   "f": 14,
    "first": "2026-11-12",
    "why": "HTTP 403"
   },
   "more-287": {
    "s": "warn",
-   "f": 13,
+   "f": 14,
    "first": "2026-11-12",
    "why": "HTTP 412"
   },
   "more-302": {
    "s": "warn",
-   "f": 13,
+   "f": 14,
    "first": "2026-11-12",
    "why": "ECONNRESET"
   },
   "med2-36": {
    "s": "warn",
-   "f": 13,
+   "f": 14,
    "first": "2026-11-12",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "m6-ags-27": {
    "s": "warn",
-   "f": 13,
+   "f": 14,
    "first": "2026-11-12",
-   "why": "ETIMEDOUT"
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
   },
   "big4-0": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "big4-10": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "dachang-18": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_SOCKET"
   },
-  "region-9": {
-   "s": "warn",
-   "f": 12,
-   "first": "2026-11-28",
-   "why": "HTTP 405"
-  },
   "big4-12": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "AbortError"
   },
   "brokers2-1": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ETIMEDOUT"
   },
   "region-15": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "brokers2-4": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ETIMEDOUT"
   },
   "soe-6": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
-   "why": "HTTP 403"
+   "why": "ETIMEDOUT"
   },
   "soe-0": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
-   "why": "UND_ERR_CONNECT_TIMEOUT"
+   "why": "ETIMEDOUT"
   },
   "smallbeauty-236": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ETIMEDOUT"
   },
   "smallbeauty-274": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "smallbeauty-419": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "smallbeauty-272": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "smallbeauty-507": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
   "smallbeauty-533": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
-   "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+   "why": "ETIMEDOUT"
   },
   "more-5": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 405"
   },
   "more-53": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "more-61": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "more-68": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "more-30": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "AbortError"
   },
   "more-72": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "more-40": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "AbortError"
   },
   "more-106": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 405"
   },
   "more-108": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
-   "why": "HTTP 405"
+   "why": "ETIMEDOUT"
   },
   "more-119": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
-   "why": "HTTP 403"
-  },
-  "more-121": {
-   "s": "warn",
-   "f": 12,
-   "first": "2026-11-28",
-   "why": "HTTP 567"
+   "why": "ETIMEDOUT"
   },
   "more-123": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "more-120": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "more-156": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "more-177": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "more-273": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ETIMEDOUT"
   },
   "more-284": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ECONNRESET"
   },
   "more-320": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "more-326": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
-  "med2-44": {
-   "s": "warn",
-   "f": 12,
-   "first": "2026-11-28",
-   "why": "HTTP 567"
-  },
   "agri-84": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 405"
   },
   "tourism-54": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "law2-1": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "med5-7": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "arch5-10": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
-   "why": "CERT_HAS_EXPIRED"
+   "why": "ETIMEDOUT"
   },
   "agri5-34": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 405"
   },
   "agri5-40": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "agri5-32": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "m6-dec-19": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "m6-seed-35": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ETIMEDOUT"
   },
   "m6-aq-38": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ETIMEDOUT"
   },
   "m6-fit-08": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "CERT_HAS_EXPIRED"
   },
   "m6-aq-29": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "m6-fit-18": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ETIMEDOUT"
   },
   "m6-aq-31": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "m6-air-24": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "ERR_TLS_CERT_ALTNAME_INVALID"
   },
   "m6-sm-14": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 403"
   },
   "m6-nr-14": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "HTTP 405"
   },
   "m6-fash-18": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "m6-net-06": {
    "s": "warn",
-   "f": 12,
+   "f": 13,
    "first": "2026-11-28",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "m6-aq-42": {
    "s": "warn",
-   "f": 11,
+   "f": 12,
    "first": "2026-11-29",
    "why": "ETIMEDOUT"
   },
   "m6-aq-49": {
    "s": "warn",
-   "f": 11,
+   "f": 12,
    "first": "2026-11-29",
    "why": "ETIMEDOUT"
   },
   "more-269": {
    "s": "warn",
-   "f": 10,
+   "f": 11,
    "first": "2026-11-30",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
-  "m6-seed-45": {
-   "s": "warn",
-   "f": 9,
-   "first": "2026-12-01",
-   "why": "ETIMEDOUT"
-  },
   "m6-seed-43": {
    "s": "warn",
-   "f": 9,
+   "f": 10,
    "first": "2026-12-01",
    "why": "ETIMEDOUT"
   },
   "m6-seed-48": {
    "s": "warn",
-   "f": 9,
-   "first": "2026-12-01",
-   "why": "ETIMEDOUT"
-  },
-  "m6-aq-35": {
-   "s": "warn",
-   "f": 9,
-   "first": "2026-12-01",
-   "why": "ETIMEDOUT"
-  },
-  "m6-aq-37": {
-   "s": "warn",
-   "f": 9,
+   "f": 10,
    "first": "2026-12-01",
    "why": "ETIMEDOUT"
   },
   "m7-3": {
    "s": "warn",
-   "f": 8,
+   "f": 9,
    "first": "2026-12-01",
    "why": "HTTP 403"
   },
   "smallbeauty-357": {
    "s": "warn",
-   "f": 7,
+   "f": 8,
    "first": "2026-12-02",
    "why": "HTTP 567"
   },
   "m7-4": {
    "s": "warn",
-   "f": 7,
+   "f": 8,
    "first": "2026-12-02",
    "why": "HTTP 429"
   },
-  "more-316": {
-   "s": "warn",
-   "f": 6,
-   "first": "2026-12-03",
-   "why": "ERR_SSL_UNKNOWN_CIPHER_RETURNED"
-  },
   "more-118": {
    "s": "warn",
-   "f": 5,
+   "f": 6,
    "first": "2026-12-04",
    "why": "ETIMEDOUT"
   },
   "more-125": {
    "s": "warn",
-   "f": 5,
+   "f": 6,
    "first": "2026-12-04",
    "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "m6-fit-16": {
    "s": "warn",
-   "f": 5,
+   "f": 6,
    "first": "2026-12-04",
-   "why": "ETIMEDOUT"
-  },
-  "funds-5": {
-   "s": "warn",
-   "f": 4,
-   "first": "2026-12-05",
-   "why": "ETIMEDOUT"
+   "why": "HTTP 502"
   },
   "banks-3": {
    "s": "warn",
-   "f": 4,
+   "f": 5,
    "first": "2026-12-05",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
-  "smallbeauty-476": {
-   "s": "warn",
-   "f": 4,
-   "first": "2026-12-05",
-   "why": "ETIMEDOUT"
-  },
-  "more-10": {
-   "s": "warn",
-   "f": 4,
-   "first": "2026-12-05",
-   "why": "ETIMEDOUT"
-  },
   "funds-2": {
    "s": "warn",
-   "f": 3,
+   "f": 4,
    "first": "2026-12-06",
-   "why": "ETIMEDOUT"
-  },
-  "buyout-11": {
-   "s": "warn",
-   "f": 3,
-   "first": "2026-12-06",
-   "why": "ETIMEDOUT"
+   "why": "UND_ERR_CONNECT_TIMEOUT"
   },
   "smallbeauty-425": {
    "s": "warn",
-   "f": 3,
+   "f": 4,
    "first": "2026-12-06",
    "why": "HTTP 403"
   },
-  "brokers-16": {
-   "s": "warn",
-   "f": 2,
-   "first": "2026-12-07",
-   "why": "AbortError"
-  },
-  "smallbeauty-223": {
-   "s": "warn",
-   "f": 2,
-   "first": "2026-12-07",
-   "why": "ETIMEDOUT"
-  },
-  "more-126": {
-   "s": "warn",
-   "f": 2,
-   "first": "2026-12-07",
-   "why": "UND_ERR_CONNECT_TIMEOUT"
-  },
-  "more-213": {
-   "s": "warn",
-   "f": 2,
-   "first": "2026-12-07",
-   "why": "ETIMEDOUT"
-  },
-  "more-288": {
-   "s": "warn",
-   "f": 2,
-   "first": "2026-12-07",
-   "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
-  },
-  "m6-dec-11": {
-   "s": "warn",
-   "f": 2,
-   "first": "2026-12-07",
-   "why": "UND_ERR_CONNECT_TIMEOUT"
-  },
   "m6-seed-44": {
    "s": "warn",
-   "f": 2,
+   "f": 3,
    "first": "2026-12-07",
    "why": "ETIMEDOUT"
   },
   "m6-aq-36": {
    "s": "warn",
-   "f": 2,
-   "first": "2026-12-07",
-   "why": "ETIMEDOUT"
-  },
-  "m6-aq-51": {
-   "s": "warn",
-   "f": 2,
+   "f": 3,
    "first": "2026-12-07",
    "why": "ETIMEDOUT"
   },
   "brokers-17": {
    "s": "warn",
-   "f": 1,
+   "f": 2,
    "first": "2026-12-08",
    "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
   },
-  "brokers-5": {
-   "s": "warn",
-   "f": 1,
-   "first": "2026-12-08",
-   "why": "UND_ERR_CONNECT_TIMEOUT"
-  },
   "brokers2-0": {
    "s": "warn",
-   "f": 1,
+   "f": 2,
    "first": "2026-12-08",
    "why": "HTTP 503"
   },
-  "tech-3": {
-   "s": "warn",
-   "f": 1,
-   "first": "2026-12-08",
-   "why": "UND_ERR_CONNECT_TIMEOUT"
-  },
-  "smallbeauty-317": {
+  "brokers-7": {
    "s": "warn",
    "f": 1,
    "first": "2026-12-08",
    "why": "ETIMEDOUT"
   },
-  "more-57": {
+  "funds-0": {
    "s": "warn",
    "f": 1,
    "first": "2026-12-08",
-   "why": "UND_ERR_CONNECT_TIMEOUT"
+   "why": "ETIMEDOUT"
   },
-  "more-181": {
-   "s": "warn",
-   "f": 1,
-   "first": "2026-12-08",
-   "why": "UND_ERR_CONNECT_TIMEOUT"
-  },
-  "more-233": {
-   "s": "warn",
-   "f": 1,
-   "first": "2026-12-08",
-   "why": "UND_ERR_CONNECT_TIMEOUT"
-  },
-  "more-300": {
-   "s": "warn",
-   "f": 1,
-   "first": "2026-12-08",
-   "why": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED"
-  },
-  "sport5-24": {
+  "funds-20": {
    "s": "warn",
    "f": 1,
    "first": "2026-12-08",
    "why": "HTTP 403"
+  },
+  "region-12": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "brokers2-11": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "buyout-6": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "buyout-10": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-196": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-200": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-201": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-211": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-213": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-233": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-241": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-258": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-467": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-494": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "smallbeauty-500": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-29": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "HTTP 412"
+  },
+  "more-84": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "HTTP 412"
+  },
+  "more-89": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-95": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  "more-133": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-135": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-136": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-161": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-190": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-176": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  "more-214": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-215": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-195": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  "more-250": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "AbortError"
+  },
+  "more-293": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-311": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-314": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-297": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  "more-329": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "law-11": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "more-333": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  "med2-34": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "sport5-28": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "agri5-44": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+  },
+  "m6-seed-46": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "m6-seed-09": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  "m6-esp-34": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "m6-ota-03": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
+  },
+  "m6-net-03": {
+   "s": "warn",
+   "f": 1,
+   "first": "2026-12-08",
+   "why": "ETIMEDOUT"
   }
  }
 }
