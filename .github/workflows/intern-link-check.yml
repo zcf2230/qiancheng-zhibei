@@ -28,7 +28,7 @@ jobs:
       - name: 距离上次巡检是否足够久
         id: age
         run: |
-          node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('hub/modules/intern/js/link-status.json','utf8'));const h=(Date.now()-Date.parse(j.checkedAt))/3.6e6;const skip=h<20?'true':'false';console.log('距上次巡检 '+h.toFixed(1)+' 小时，跳过='+skip);fs.appendFileSync(process.env.GITHUB_OUTPUT,'skip='+skip+'\n');"
+          node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('hub/modules/intern/js/link-status.json','utf8'));const h=(Date.now()-Date.parse(j.checkedAt))/3.6e6;const skip=h<11?'true':'false';console.log('距上次巡检 '+h.toFixed(1)+' 小时，跳过='+skip);fs.appendFileSync(process.env.GITHUB_OUTPUT,'skip='+skip+'\n');"
       - name: 巡检官网链接（当前 833 条）
         if: steps.age.outputs.skip != 'true' || github.event_name == 'workflow_dispatch'
         run: node tools/ci-check-links.js
