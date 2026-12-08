@@ -1,9 +1,10 @@
-/* 历年真题接入：
- *   近两年 PDF → 拷进各模块 papers/（点击才加载）
- *   更早年份  → 汇总成两个 ZIP（考研/考公），放到 GitHub Release，页面提供合集下载
+/* 历年真题接入（部署包保持轻量）：
+ *   hub/ 内只放 index.json（几 KB），不放 PDF；
+ *   近两年 PDF → 作为 GitHub Release 单个资源直链（点击才请求）
+ *   更早年份   → 两个合集 ZIP（考研/考公）
  *
- * 用法：node tools/build-papers.mjs ["源目录"] ["合集输出目录"]
- * 默认：C:/Users/34264/Desktop/学学学 、 C:/Users/34264/Desktop/真题合集
+ * 用法：node tools/build-papers.mjs ["源目录"] ["产物目录"]
+ * 产物目录默认 C:/Users/34264/Desktop/真题合集（zips + assets 待上传）
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,9 +22,19 @@ const KB = n => Math.round(n / 1024);
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 fs.rmSync(OUT, { recursive: true, force: true });
-fs.mkdirSync(OUT, { recursive: true });
+fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 
-function copy(src, dst) {
+const KAO = path.join(root, 'hub/modules/kaoyan/renderer/papers');
+const GK = path.join(root, 'hub/modules/gongkao/papers');
+for (const dir of [KAO, GK]) {
+  if (!fs.existsSync(dir)) continue;
+  for (const f of fs.readdirSync(dir)) {
+    if (f === 'index.json') continue;
+    fs.rmSync(path.join(dir, f), { recursive: true, force: true });
+  }
+}
+
+function stage(src, dst) {
   if (!fs.existsSync(src)) return 0;
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   fs.copyFileSync(src, dst);
@@ -31,7 +42,6 @@ function copy(src, dst) {
 }
 
 /* ---------------- 考研 ---------------- */
-const KAO = path.join(root, 'hub/modules/kaoyan/renderer/papers');
 const KAO_OLD = path.join(OUT, 'kaoyan-old');
 const KAO_RECENT = [2025, 2026];
 const KAO_SPECS = [
@@ -56,26 +66,25 @@ const KAO_SPECS = [
 ];
 
 const kaoIndex = { updatedAt: TODAY, archive: { url: `${REL}/kaoyan-old.zip`, mb: 0 }, subjects: [] };
-let kaoOldBytes = 0;
+let kaoOldBytes = 0, recentBytes = 0, recentCount = 0;
 for (const spec of KAO_SPECS) {
   const years = [];
   for (const y of spec.all.slice().sort((a, b) => b - a)) {
     if (KAO_RECENT.includes(y)) {
       const items = [];
       for (const [label, rel] of spec.pick(y)) {
-        const ext = path.extname(rel);
         const kind = /答案|解析/.test(label) ? 'a' : 'q';
-        const outRel = `${spec.key}/${y}-${kind}${ext}`;
-        const size = copy(path.join(SRC, rel), path.join(KAO, outRel));
+        const asset = `kaoyan-${spec.key}-${y}-${kind}.pdf`;
+        const size = stage(path.join(SRC, rel), path.join(OUT, 'assets', asset));
         if (!size) continue;
-        items.push({ label, file: outRel, kb: KB(size) });
+        recentBytes += size; recentCount++;
+        items.push({ label, url: `${REL}/${asset}`, kb: KB(size) });
       }
       if (items.length) years.push({ year: y, items });
     } else {
       let staged = 0;
       for (const [label, rel] of spec.pick(y)) {
-        const name = `${y}-${label}${path.extname(rel)}`;
-        const size = copy(path.join(SRC, rel), path.join(KAO_OLD, spec.label, name));
+        const size = stage(path.join(SRC, rel), path.join(KAO_OLD, spec.label, `${y}-${label}${path.extname(rel)}`));
         if (size) { staged++; kaoOldBytes += size; }
       }
       if (staged) years.push({ year: y, zip: `${REL}/kaoyan-old.zip` });
@@ -86,7 +95,6 @@ for (const spec of KAO_SPECS) {
 fs.writeFileSync(path.join(KAO, 'index.json'), JSON.stringify(kaoIndex));
 
 /* ---------------- 考公 ---------------- */
-const GK = path.join(root, 'hub/modules/gongkao/papers');
 const GK_OLD = path.join(OUT, 'gongkao-old');
 const GK_SPECS = [
   { key: 'zhejiang', label: '浙江省考', all: range(2016, 2025), recent: [2024, 2025], pick: y => [
@@ -116,20 +124,19 @@ for (const spec of GK_SPECS) {
     if (spec.recent.includes(y)) {
       const items = [];
       for (const [label, rel] of spec.pick(y)) {
-        if (!fs.existsSync(path.join(SRC, rel))) continue;
-        const ext = path.extname(rel);
         const kind = /答案/.test(label) ? 'a' : 'q';
         const subj = /申论/.test(label) ? 'shenlun' : 'xingce';
-        const outRel = `${spec.key}/${y}-${subj}-${kind}${ext}`;
-        const size = copy(path.join(SRC, rel), path.join(GK, outRel));
-        items.push({ label, file: outRel, kb: KB(size) });
+        const asset = `gongkao-${spec.key}-${y}-${subj}-${kind}.pdf`;
+        const size = stage(path.join(SRC, rel), path.join(OUT, 'assets', asset));
+        if (!size) continue;
+        recentBytes += size; recentCount++;
+        items.push({ label, url: `${REL}/${asset}`, kb: KB(size) });
       }
       if (items.length) years.push({ year: y, items });
     } else {
       let staged = 0;
       for (const [label, rel] of spec.pick(y)) {
-        const name = `${y}-${label}${path.extname(rel)}`;
-        const size = copy(path.join(SRC, rel), path.join(GK_OLD, spec.label, name));
+        const size = stage(path.join(SRC, rel), path.join(GK_OLD, spec.label, `${y}-${label}${path.extname(rel)}`));
         if (size) { staged++; gkOldBytes += size; }
       }
       if (staged) years.push({ year: y, zip: `${REL}/gongkao-old.zip` });
@@ -138,7 +145,6 @@ for (const spec of GK_SPECS) {
   gkIndex.exams.push({ key: spec.key, label: spec.label, years });
 }
 
-/* ---------------- 合集 ZIP ---------------- */
 function writeReadme(dir, title) {
   fs.writeFileSync(path.join(dir, 'README.txt'),
     `${title}\n\n目录按科目/年份整理，文件名包含年份与题目/答案类型。\n数据整理自用户本地题库，仅供备考参考。\n生成日期：${TODAY}\n`);
@@ -146,7 +152,7 @@ function writeReadme(dir, title) {
 writeReadme(KAO_OLD, '前程指北 · 考研历年真题合集（旧年份）');
 writeReadme(GK_OLD, '前程指北 · 考公历年真题合集（旧年份）');
 function zip(dir, out) {
-  if (fs.readdirSync(dir).length === 0) return 0;
+  if (!fs.existsSync(dir) || fs.readdirSync(dir).length === 0) return 0;
   fs.rmSync(out, { force: true });
   const r = spawnSync(TAR, ['-a', '-c', '-f', out, '-C', dir, '.'], { stdio: 'inherit' });
   if (r.status !== 0) throw new Error('打包失败：' + out);
@@ -159,6 +165,6 @@ gkIndex.archive.mb = Math.round(gkZip / 1048576);
 fs.writeFileSync(path.join(KAO, 'index.json'), JSON.stringify(kaoIndex));
 fs.writeFileSync(path.join(GK, 'index.json'), JSON.stringify(gkIndex));
 
-console.log(`考研 papers：近两年 ${kaoIndex.subjects.length} 科；旧年份合集 ${kaoIndex.archive.mb} MB`);
-console.log(`考公 papers：近两年 ${gkIndex.exams.length} 类；旧年份合集 ${gkIndex.archive.mb} MB`);
-console.log('待上传：' + path.join(OUT, 'kaoyan-old.zip') + ' 、 ' + path.join(OUT, 'gongkao-old.zip'));
+console.log(`近两年单篇 PDF：${recentCount} 个 / ${(recentBytes / 1048576).toFixed(1)} MB → ${path.join(OUT, 'assets')}`);
+console.log(`旧年份合集：考研 ${kaoIndex.archive.mb} MB、考公 ${gkIndex.archive.mb} MB`);
+console.log('hub 内不再包含 PDF，仅保留 index.json');

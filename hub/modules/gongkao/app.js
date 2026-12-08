@@ -1387,10 +1387,10 @@ function paintGkPapers(j) {
     ${(e.years || []).map(y => `<div class="gk-pp-year">
       <b class="gk-pp-y">${y.year}</b>
       <div class="gk-pp-links">${y.items
-        ? y.items.map(it => `<a href="papers/${esc(it.file)}" target="_blank" rel="noopener">${esc(it.label)}<small>${it.kb} KB</small></a>`).join('')
+        ? y.items.map(it => `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.label)}<small>${it.kb} KB</small></a>`).join('')
         : `<a href="${esc(y.zip)}" target="_blank" rel="noopener">往年合集下载<small>含 ${y.year} 年</small></a>`}</div>
     </div>`).join('')}
-  </div>`).join('') + `<p class="muted" style="padding:10px 0 0">${j.archive ? `近两年可直接打开；更早年份打包在合集 ZIP（约 ${j.archive.mb} MB）中。` : ''} 2027 省考尚未开考，资料仅供备考参考。</p>`;
+  </div>`).join('') + `<p class="muted" style="padding:10px 0 0">${j.archive ? `近两年 PDF 从 GitHub 直链打开；更早年份打包在合集 ZIP（约 ${j.archive.mb} MB）中。` : ''} 2027 省考尚未开考，资料仅供备考参考。</p>`;
 }
 
 /* ---------------- 事件绑定 ---------------- */

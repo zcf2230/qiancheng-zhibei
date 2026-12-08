@@ -742,11 +742,11 @@ function paintPapers(j) {
     ${(s.years || []).map(y => `<div class="pp-year">
       <b class="pp-y">${y.year}</b>
       <div class="pp-links">${y.items
-        ? y.items.map(it => `<a class="pp-link" href="papers/${esc(it.file)}" target="_blank" rel="noopener">${esc(it.label)}<small>${it.kb} KB</small></a>`).join('')
+        ? y.items.map(it => `<a class="pp-link" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.label)}<small>${it.kb} KB</small></a>`).join('')
         : `<a class="pp-link pp-zip" href="${esc(y.zip)}" target="_blank" rel="noopener">往年合集下载<small>含 ${y.year} 年</small></a>`}
       </div></div>`).join('')}
   </div>`).join('') +
-    `<p class="muted" style="margin-top:10px">${j.archive ? `近两年可直接打开；更早年份打包在合集 ZIP（约 ${j.archive.mb} MB）中，下载后按科目/年份查找。` : ''} 资料仅供备考参考。</p>`;
+    `<p class="muted" style="margin-top:10px">${j.archive ? `近两年 PDF 从 GitHub 直链打开；更早年份打包在合集 ZIP（约 ${j.archive.mb} MB）中，下载后按科目/年份查找。` : ''} 资料仅供备考参考。</p>`;
 }
 
 /* ---------- 数据管理 ---------- */
