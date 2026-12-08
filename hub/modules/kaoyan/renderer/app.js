@@ -741,11 +741,12 @@ function paintPapers(j) {
     <h3>${esc(s.label)}</h3>
     ${(s.years || []).map(y => `<div class="pp-year">
       <b class="pp-y">${y.year}</b>
-      <div class="pp-links">${(y.items || []).map(it =>
-        `<a class="pp-link" href="papers/${esc(it.file)}" target="_blank" rel="noopener">${esc(it.label)}<small>${it.kb} KB</small></a>`).join('')}
+      <div class="pp-links">${y.items
+        ? y.items.map(it => `<a class="pp-link" href="papers/${esc(it.file)}" target="_blank" rel="noopener">${esc(it.label)}<small>${it.kb} KB</small></a>`).join('')
+        : `<a class="pp-link pp-zip" href="${esc(y.zip)}" target="_blank" rel="noopener">往年合集下载<small>含 ${y.year} 年</small></a>`}
       </div></div>`).join('')}
   </div>`).join('') +
-    `<p class="muted" style="margin-top:10px">PDF 直接在浏览器打开；更多年份可按同一目录结构继续扩充。</p>`;
+    `<p class="muted" style="margin-top:10px">${j.archive ? `近两年可直接打开；更早年份打包在合集 ZIP（约 ${j.archive.mb} MB）中，下载后按科目/年份查找。` : ''} 资料仅供备考参考。</p>`;
 }
 
 /* ---------- 数据管理 ---------- */
