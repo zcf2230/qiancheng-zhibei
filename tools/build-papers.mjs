@@ -97,6 +97,14 @@ fs.writeFileSync(path.join(KAO, 'index.json'), JSON.stringify(kaoIndex));
 /* ---------------- 考公 ---------------- */
 const GK_OLD = path.join(OUT, 'gongkao-old');
 const GK_SPECS = [
+  { key: 'guokao', label: '国考', all: [2027], recent: [2027], pick: () => [
+    ['行测·副省级（含解析）', '2027年国考真题/行测真题及答案解析_副省级.pdf', 'xingce-fu'],
+    ['行测·地市级（含解析）', '2027年国考真题/行测真题及答案解析_地市级.pdf', 'xingce-di'],
+    ['行测·行政执法类（含解析）', '2027年国考真题/行测真题及答案解析_行政执法类.pdf', 'xingce-zf'],
+    ['申论·副省级（含解析）', '2027年国考真题/申论真题及答案解析_副省级.pdf', 'shenlun-fu'],
+    ['申论·地市级（含解析）', '2027年国考真题/申论真题及答案解析_地市级.pdf', 'shenlun-di'],
+    ['申论·行政执法类（含解析）', '2027年国考真题/申论真题及答案解析_行政执法类.pdf', 'shenlun-zf']
+  ] },
   { key: 'zhejiang', label: '浙江省考', all: range(2016, 2025), recent: [2024, 2025], pick: y => [
     ['行测真题', `浙江省考近十年真题/${y}/浙江省考${y}年行测真题.pdf`],
     ['行测答案解析', `浙江省考近十年真题/${y}/浙江省考${y}年行测答案解析.pdf`],
@@ -123,10 +131,10 @@ for (const spec of GK_SPECS) {
   for (const y of spec.all.slice().sort((a, b) => b - a)) {
     if (spec.recent.includes(y)) {
       const items = [];
-      for (const [label, rel] of spec.pick(y)) {
+      for (const [label, rel, slug] of spec.pick(y)) {
         const kind = /答案/.test(label) ? 'a' : 'q';
         const subj = /申论/.test(label) ? 'shenlun' : 'xingce';
-        const asset = `gongkao-${spec.key}-${y}-${subj}-${kind}.pdf`;
+        const asset = slug ? `gongkao-${spec.key}-${y}-${slug}.pdf` : `gongkao-${spec.key}-${y}-${subj}-${kind}.pdf`;
         const size = stage(path.join(SRC, rel), path.join(OUT, 'assets', asset));
         if (!size) continue;
         recentBytes += size; recentCount++;
