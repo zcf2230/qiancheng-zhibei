@@ -419,3 +419,13 @@ body:not(.web-mode) .web-only { display: none !important; }
 .ky-cov b { color: var(--brand, #176B75); font-weight: 700; }
 .ky-cov-link { margin-left: auto; color: var(--brand, #176B75); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .ky-cov-link:hover { text-decoration: underline; }
+
+/* 历年真题 */
+.pp-card { margin-bottom: 14px; }
+.pp-card h3 { margin: 0 0 6px; font-size: 15px; }
+.pp-year { display: flex; gap: 14px; align-items: flex-start; padding: 8px 0; border-top: 1px dashed var(--line); }
+.pp-y { min-width: 42px; color: var(--brand); font-size: 14px; }
+.pp-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.pp-link { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; text-decoration: none; color: inherit; }
+.pp-link:hover { border-color: var(--brand); color: var(--brand); }
+.pp-link small { color: var(--muted); font-size: 11px; }

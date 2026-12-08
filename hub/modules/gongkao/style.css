@@ -802,3 +802,13 @@ html[data-theme="dark"] .theme-seg button.on {
 .nl-row input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 14.5px; color: inherit; outline: none; }
 .nl-row input::placeholder { color: #8a9691; }
 .nl-row .btn { flex: none; white-space: nowrap; }
+
+/* 历年真题 */
+.gk-pp-exam { margin-bottom: 18px; }
+.gk-pp-exam h3 { margin: 0 0 6px; font-size: 15px; }
+.gk-pp-year { display: flex; gap: 14px; align-items: flex-start; padding: 8px 0; border-top: 1px dashed var(--line); }
+.gk-pp-year > .gk-pp-y { min-width: 42px; color: var(--lime) !important; }
+.gk-pp-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.gk-pp-links a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; text-decoration: none; color: inherit; }
+.gk-pp-links a:hover { border-color: var(--primary); color: var(--primary); }
+.gk-pp-links small { color: var(--muted); font-size: 11px; }

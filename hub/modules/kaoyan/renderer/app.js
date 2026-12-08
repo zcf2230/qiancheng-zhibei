@@ -43,6 +43,7 @@ let DATA = null;               // {national, schools}
 let FAV = new Set(JSON.parse(localStorage.getItem('fav') || '[]'));
 let CMP = [];                  // 待对比院校 id
 let VIEW = 'query';
+let PAPERS_INDEX = null;
 let SCORE = null;              // 分数匹配：用户输入的预估总分
 
 /* ---------- 多专业大类（方案A）：每个大类独立数据目录，金融保持默认 ---------- */
@@ -721,6 +722,32 @@ function renderNational() {
   $('#nationalTable').innerHTML = html;
 }
 
+/* ---------- 历年真题（索引只在打开该页时加载，PDF 点击才请求） ---------- */
+function renderPapers() {
+  const box = $('#papersBox');
+  if (!box) return;
+  if (PAPERS_INDEX) { paintPapers(PAPERS_INDEX); return; }
+  box.innerHTML = '<div class="muted">正在加载真题索引…</div>';
+  fetch('papers/index.json', { cache: 'default' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { PAPERS_INDEX = j; paintPapers(j); })
+    .catch(e => { box.innerHTML = '<div class="muted">真题索引加载失败：' + esc(e.message) + '</div>'; });
+}
+function paintPapers(j) {
+  const box = $('#papersBox');
+  const subjects = (j && j.subjects) || [];
+  if (!subjects.length) { box.innerHTML = '<div class="muted">暂未收录真题。</div>'; return; }
+  box.innerHTML = subjects.map(s => `<div class="card pp-card">
+    <h3>${esc(s.label)}</h3>
+    ${(s.years || []).map(y => `<div class="pp-year">
+      <b class="pp-y">${y.year}</b>
+      <div class="pp-links">${(y.items || []).map(it =>
+        `<a class="pp-link" href="papers/${esc(it.file)}" target="_blank" rel="noopener">${esc(it.label)}<small>${it.kb} KB</small></a>`).join('')}
+      </div></div>`).join('')}
+  </div>`).join('') +
+    `<p class="muted" style="margin-top:10px">PDF 直接在浏览器打开；更多年份可按同一目录结构继续扩充。</p>`;
+}
+
 /* ---------- 数据管理 ---------- */
 function renderManage() {
   const kw = ($('#mSearch') ? $('#mSearch').value : '').trim().toLowerCase();
@@ -1149,6 +1176,7 @@ async function init() {
     if (VIEW === 'manage') renderManage();
     if (VIEW === 'fav') renderFav();
     if (VIEW === 'timeline') renderTimeline();
+    if (VIEW === 'papers') renderPapers();
   });
   document.querySelectorAll('#themeSeg [data-t]').forEach(b => b.onclick = () => setTheme(b.dataset.t));
   const tintSelects = () => document.querySelectorAll('.filters select').forEach(sel =>

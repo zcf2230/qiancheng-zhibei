@@ -14,7 +14,7 @@
   </script>
   <link rel="stylesheet" href="../../vendor/fonts/noto-serif-sc/600.css">
   <link rel="stylesheet" href="../../vendor/fonts/noto-serif-sc/700.css">
-  <link rel="stylesheet" href="style.css?v=20261121h">
+  <link rel="stylesheet" href="style.css?v=20261208c">
   <link rel="stylesheet" href="../../shared/hub-module.css">
   <!-- 默认考试=国考：提前开始拉主数据文件，别等 DOMContentLoaded 后再排队 -->
   <link rel="preload" as="fetch" href="data/guokao2027.json.gz" crossorigin="anonymous">
@@ -58,6 +58,10 @@
       <button class="tab" data-tab="prep">
         <svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10.5" rx="1.6"/><path d="M2 6.2h12M5.2 1.6v2.6M10.8 1.6v2.6" stroke-linecap="round"/></svg>
         <span class="tab-text">备考辅助</span>
+      </button>
+      <button class="tab" data-tab="papers">
+        <svg viewBox="0 0 16 16"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/><path d="M6 8h5M6 11h4" stroke-linecap="round"/></svg>
+        <span class="tab-text">历年真题</span>
       </button>
       <button class="tab" data-tab="data">
         <svg viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="5.4" ry="2.2"/><path d="M2.6 4v8c0 1.2 2.4 2.2 5.4 2.2s5.4-1 5.4-2.2V4M2.6 8c0 1.2 2.4 2.2 5.4 2.2S13.4 9.2 13.4 8"/></svg>
@@ -392,6 +396,17 @@
       </div>
     </section>
 
+    <!-- ============ 历年真题 ============ -->
+    <section id="tab-papers" class="tab-page">
+      <div class="page-head">
+        <div>
+          <h2>历年真题</h2>
+          <div class="meta">浙江 2024–2025、山东 2021–2023；PDF 点击后打开，不参与首屏加载；资料仅供备考参考</div>
+        </div>
+      </div>
+      <div class="card" id="gkPapersBox"><div class="muted">正在加载真题索引…</div></div>
+    </section>
+
     <!-- ============ 数据管理 ============ -->
     <section id="tab-data" class="tab-page">
       <div class="page-head">
@@ -466,7 +481,7 @@
     if (el) el.textContent = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日 · 星期${w} ｜ 金融专业视角 · 五类考试岗位库`;
   })();
 </script>
-<script src="app.js?v=20261124a"></script>
+<script src="app.js?v=20261208b"></script>
 <script src="../../shared/hub-bridge.js"></script>
 </body>
 </html>

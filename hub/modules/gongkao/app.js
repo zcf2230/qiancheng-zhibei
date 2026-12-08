@@ -1366,6 +1366,32 @@ function applyProfileToFilters() {
   renderResults();
 }
 
+/* ---------------- 历年真题（索引按需加载，PDF 点击才请求） ---------------- */
+let GK_PAPERS_INDEX = null;
+function renderPapers() {
+  const box = document.getElementById('gkPapersBox');
+  if (!box) return;
+  if (GK_PAPERS_INDEX) { paintGkPapers(GK_PAPERS_INDEX); return; }
+  box.innerHTML = '<div class="muted" style="padding:16px">正在加载真题索引…</div>';
+  fetch('papers/index.json', { cache: 'default' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { GK_PAPERS_INDEX = j; paintGkPapers(j); })
+    .catch(e => { box.innerHTML = '<div class="muted" style="padding:16px">真题索引加载失败：' + esc(e.message) + '</div>'; });
+}
+function paintGkPapers(j) {
+  const box = document.getElementById('gkPapersBox');
+  const exams = (j && j.exams) || [];
+  if (!exams.length) { box.innerHTML = '<div class="muted" style="padding:16px">暂未收录真题。</div>'; return; }
+  box.innerHTML = exams.map(e => `<div class="gk-pp-exam">
+    <h3>${esc(e.label)}</h3>
+    ${(e.years || []).map(y => `<div class="gk-pp-year">
+      <b class="gk-pp-y">${y.year}</b>
+      <div class="gk-pp-links">${(y.items || []).map(it =>
+        `<a href="papers/${esc(it.file)}" target="_blank" rel="noopener">${esc(it.label)}<small>${it.kb} KB</small></a>`).join('')}</div>
+    </div>`).join('')}
+  </div>`).join('') + '<p class="muted" style="padding:10px 0 0">PDF 直接在浏览器打开；2027 省考尚未开考，后续可按同结构补充。</p>';
+}
+
 /* ---------------- 事件绑定 ---------------- */
 function bindEvents() {
   document.getElementById('tabs').addEventListener('click', e => {
@@ -1379,6 +1405,7 @@ function bindEvents() {
     else if (tab === 'analysis') renderAnalysis();
     else if (tab === 'compare') { renderFavs(); renderCompare(); renderReviews(); }
     else if (tab === 'data') renderDataSummary();
+    else if (tab === 'papers') renderPapers();
   });
 
   document.getElementById('btnMatch').onclick = renderResults;
